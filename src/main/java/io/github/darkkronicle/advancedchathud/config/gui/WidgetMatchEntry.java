@@ -71,6 +71,7 @@ public class WidgetMatchEntry extends WidgetConfigListEntry<Match> {
                 findType,
                 (button, mouseButton) -> {
                     entry.setFindType((FindType) this.findType.getOptionListValue());
+                    return true;
                 });
 
         pos -= findWidth + 1;

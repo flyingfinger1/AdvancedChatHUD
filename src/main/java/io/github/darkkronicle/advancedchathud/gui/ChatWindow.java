@@ -540,9 +540,10 @@ public class ChatWindow {
                     getActualY(newY - 1) + iconSize,
                     0.0f, 1.0f, 0.0f, 1.0f);
 
-            // 26.2: client.mouse.getX()/getY() -> client.mouseHandler.xpos()/ypos().
-            double mouseX = client.mouseHandler.xpos() / 2;
-            double mouseY = client.mouseHandler.ypos() / 2;
+            // 26.4: client.mouseHandler.xpos()/ypos() -> getScaledXPos/getScaledYPos(Window)
+            // (these already return GUI-scaled coordinates).
+            double mouseX = client.mouseHandler.getScaledXPos(client.getWindow());
+            double mouseY = client.mouseHandler.getScaledYPos(client.getWindow());
             if (isMouseOverVisibility(mouseX, mouseY)) {
                 drawContext.drawCenteredString(
                         client.font,
@@ -903,7 +904,7 @@ public class ChatWindow {
         // SoundEvents.UI_BUTTON_CLICK is now a Holder<SoundEvent>, which forUI accepts.
         this.client
                 .getSoundManager()
-                .play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+                .play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
         return true;
     }
 

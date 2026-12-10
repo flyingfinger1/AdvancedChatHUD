@@ -116,7 +116,7 @@ public class HudSection extends AdvancedChatScreenSection {
     public void render(GuiGraphicsExtractor context, int mouseX, int mouseY, float deltaTicks) {
         if (menu != null) {
             // A context menu is open on top of the chat; don't also show a text hover tooltip underneath it.
-            menu.render(GuiContext.fromGuiGraphics(context), mouseX, mouseY, true);
+            menu.render(GuiContext.fromGuiGraphics(context), true);
             return;
         }
         // Hover tooltips for text inside the AdvancedChat HUD windows (a name's "click to copy" hint, a

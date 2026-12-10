@@ -50,14 +50,14 @@ public class WidgetListMatches extends WidgetConfigList<Match, WidgetMatchEntry>
     @Override
     public boolean onKeyTyped(KeyEvent keyEvent) {
         boolean val = super.onKeyTyped(keyEvent);
-        for (WidgetMatchEntry widget : this.listWidgets) {
+        for (WidgetMatchEntry widget : this.activeListWidgets) {
             widget.save();
         }
         return val;
     }
 
     public void save() {
-        for (WidgetMatchEntry widget : this.listWidgets) {
+        for (WidgetMatchEntry widget : this.activeListWidgets) {
             widget.save();
         }
     }

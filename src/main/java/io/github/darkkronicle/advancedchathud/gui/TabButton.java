@@ -37,7 +37,9 @@ public class TabButton extends CleanButton {
     }
 
     @Override
-    public void render(GuiContext drawContext, int mouseX, int mouseY, boolean selected) {
+    public void render(GuiContext drawContext, boolean selected) {
+        int mouseX = drawContext.mouseX();
+        int mouseY = drawContext.mouseY();
         int relMX = mouseX - x;
         int relMY = mouseY - y;
         hovered = relMX >= 0 && relMX <= width && relMY >= 0 && relMY <= height;
@@ -77,7 +79,7 @@ public class TabButton extends CleanButton {
     protected boolean onMouseClickedImpl(MouseButtonEvent mouseButtonEvent, boolean doubleClick) {
         this.mc
                 .getSoundManager()
-                .play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+                .play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
         WindowManager.getInstance().onTabButton(tab);
         return true;
     }

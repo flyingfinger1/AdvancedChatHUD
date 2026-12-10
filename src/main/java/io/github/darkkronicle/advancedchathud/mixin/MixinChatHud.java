@@ -82,13 +82,14 @@ public abstract class MixinChatHud implements IChatHud {
     }
 
     // 26.2: the imperative render(DrawContext, ...) path is gone; the chat is drawn during render-state
-    // extraction via extractRenderState(GuiGraphicsExtractor, Font, int, int, int, DisplayMode, boolean).
+    // extraction. 26.4: extractRenderState dropped the mouseX/mouseY ints ->
+    // extractRenderState(GuiGraphicsExtractor, Font, int, DisplayMode, boolean).
     // Cancelling at HEAD suppresses vanilla chat drawing exactly like the old render cancel did.
     @Inject(
             at = @At("HEAD"),
-            method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;IIILnet/minecraft/client/gui/components/ChatComponent$DisplayMode;Z)V",
+            method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;ILnet/minecraft/client/gui/components/ChatComponent$DisplayMode;Z)V",
             cancellable = true)
-    private void render(GuiGraphicsExtractor guiGraphics, Font font, int currentTick, int mouseX, int mouseY, ChatComponent.DisplayMode displayMode, boolean bl, CallbackInfo ci) {
+    private void render(GuiGraphicsExtractor guiGraphics, Font font, int currentTick, ChatComponent.DisplayMode displayMode, boolean bl, CallbackInfo ci) {
         // Ignore rendering vanilla chat if disabled
         if (!HudConfigStorage.General.VANILLA_HUD.config.getBooleanValue()) {
             ci.cancel();

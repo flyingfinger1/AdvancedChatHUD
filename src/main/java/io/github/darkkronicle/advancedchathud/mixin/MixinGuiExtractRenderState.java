@@ -45,7 +45,7 @@ public class MixinGuiExtractRenderState {
             method = "extractRenderState(Lnet/minecraft/client/DeltaTracker;ZZ)V",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/client/gui/screens/Screen;extractRenderStateWithTooltipAndSubtitles(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V"))
+                    target = "Lnet/minecraft/client/gui/screens/Screen;extractRenderStateWithTooltipAndSubtitles(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V"))
     private void advancedchathud$renderWindowsBeforeScreen(CallbackInfo ci, @Local GuiGraphicsExtractor extractor) {
         Minecraft client = Minecraft.getInstance();
         if (client.level == null || client.player == null) {
